@@ -1,33 +1,46 @@
+import java.util.ArrayList;
+import java.util.List;
+
 class InsertInterval {
-    static int[][] insert(int[][] intervals, int[] newInterval) {
-        int newIntervalStart = newInterval[0];
-        boolean isNewIntervalInserted = false;
+    int[][] insert(int[][] intervals, int[] newInterval) {
+        int i = 0;
+        List<int[]> result = new ArrayList<>();
 
-        int[][] tempIntervals = new int[intervals.length + 1][];
-        int i;
+        int newStart = newInterval[0];
 
-        for (i = 0; i <= intervals.length - 1; i++) {
-            int currentIntervalStart = intervals[i][0];
+        while (i < intervals.length) {
+            int currentEnd = intervals[i][1];
 
-            if (!isNewIntervalInserted
-                    && currentIntervalStart >= newIntervalStart) {
-                tempIntervals[i] = newInterval;
-                isNewIntervalInserted = true;
+            if (currentEnd >= newStart)
                 break;
-            } else {
-                tempIntervals[i] = intervals[i];
-            }
+
+            result.add(intervals[i]);
+
+            i++;
         }
 
-        if (isNewIntervalInserted) {
-            for (int j = i; j <= intervals.length - 1; j++) {
-                tempIntervals[j + 1] = intervals[j];
-            }
-        } else {
-            tempIntervals[i] = newInterval;
+        int newEnd = newInterval[1];
+
+        while (i < intervals.length) {
+            int currentStart = intervals[i][0];
+
+            if (currentStart > newEnd)
+                break;
+
+            int currentEnd = intervals[i][1];
+            newStart = Math.min(newStart, currentStart);
+            newEnd = Math.max(newEnd, currentEnd);
+
+            i++;
         }
 
-        return MergeIntervals.merge(tempIntervals);
+        result.add(new int[] { newStart, newEnd });
+
+        while (i < intervals.length) {
+            result.add(intervals[i]);
+            i++;
+        }
+
+        return result.toArray(new int[result.size()][]);
     }
-
 }
