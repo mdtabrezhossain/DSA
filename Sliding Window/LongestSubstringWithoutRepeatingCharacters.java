@@ -1,6 +1,6 @@
 class LongestSubstringWithoutRepeatingCharacters {
     int lengthOfLongestSubstring(String text) {
-        int maxLength = 0;
+        int result = 0;
 
         for (int i = 0; i < text.length(); i++) {
             Set<Character> set = new HashSet<>();
@@ -14,14 +14,14 @@ class LongestSubstringWithoutRepeatingCharacters {
                     break;
             }
 
-            maxLength = Math.max(maxLength, set.size());
+            result = Math.max(result, set.size());
         }
 
-        return maxLength;
+        return result;
     }
 
     int lengthOfLongestSubstring2(String text) {
-        int maxLength = 0;
+        int result = 0;
 
         int start = 0;
         int end = 0;
@@ -31,45 +31,42 @@ class LongestSubstringWithoutRepeatingCharacters {
         while (end < text.length()) {
             char c = text.charAt(end);
 
-            if (set.contains(c))
-                while (set.contains(c)) {
-                    set.remove(text.charAt(start));
-                    start++;
-                }
+            while (set.contains(c)) {
+                set.remove(text.charAt(start));
+                start++;
+            }
 
             set.add(c);
-            maxLength = Math.max(maxLength, set.size());
-
-            end++;
+            result = Math.max(result, end - start + 1);
         }
 
-        return maxLength;
+        return result;
     }
 
     int lengthOfLongestSubstring3(String text) {
-        int maxLength = 0;
+        int result = 0;
 
         int start = 0;
         int end = 0;
 
-        HashMap<Character, Integer> map = new HashMap<>();
+        // Map to store each character and its last seen index
+        HashMap<Integer, Integer> map = new HashMap<>();
 
         while (end < text.length()) {
-            char c = text.charAt(end);
+            int c = text.charAt(end);
 
-            if (map.containsKey(c)) {
-                start = map.get(c) + 1;
+            // If the character has been seen before,
+            // jump 'start' past its previous position
+            if (map.containsKey(c))
+                start = Math.max(start, map.get(c) + 1);
 
-                for (int i = start; i < map.get(c); i++)
-                    map.remove(text.charAt(i));
-            }
-
+            // Update the character's latest index in the map
             map.put(c, end);
-            maxLength = Math.max(maxLength, map.size());
 
-            end++;
+            // Calculate the maximum length of the current valid substring
+            result = Math.max(result, end - start + 1);
         }
 
-        return maxLength;
+        return result;
     }
 }
