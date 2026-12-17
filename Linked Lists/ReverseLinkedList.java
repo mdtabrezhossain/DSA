@@ -1,5 +1,3 @@
-import java.util.Stack;
-
 class ReverseLinkedList {
     ListNode reverseList(ListNode head) {
         if (head == null)
@@ -15,7 +13,6 @@ class ReverseLinkedList {
         }
 
         head = stack.pop();
-
         current = head;
 
         while (!stack.isEmpty()) {
@@ -31,8 +28,8 @@ class ReverseLinkedList {
     }
 
     ListNode reverseList(ListNode head) {
-        ListNode before = null;
         ListNode current = head;
+        ListNode before = null;
 
         while (current != null) {
             ListNode after = current.next;
