@@ -1,5 +1,5 @@
 class SearchInRotatedSortedArray {
-    int search0(int[] numbers, int target) {
+    int search(int[] numbers, int target) {
         int i = findPivot(numbers);
 
         int result = binarySearch(numbers, target, 0, i - 1);
@@ -41,23 +41,23 @@ class SearchInRotatedSortedArray {
         return -1;
     }
 
-    int search2(int[] numbers, int target) {
+    int search2(int[] nums, int target) {
         int start = 0;
-        int end = numbers.length - 1;
+        int end = nums.length - 1;
 
         while (start <= end) {
             int mid = start + (end - start) / 2;
 
-            if (target == numbers[mid])
+            if (nums[mid] == target)
                 return mid;
 
-            if (numbers[mid] > numbers[end]) {
-                if (numbers[start] <= target && target <= numbers[mid])
+            if (nums[mid] > nums[end]) {
+                if (target >= nums[start] && target < nums[mid])
                     end = mid - 1;
                 else
                     start = mid + 1;
             } else {
-                if (numbers[mid] <= target && target <= numbers[end])
+                if (target > nums[mid] && target <= nums[end])
                     start = mid + 1;
                 else
                     end = mid - 1;

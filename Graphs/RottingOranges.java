@@ -23,11 +23,10 @@ class RottingOranges {
 
         for (int row = 0; row < m; row++) {
             for (int col = 0; col < n; col++) {
-                if (grid[row][col] == 1) {
+                if (grid[row][col] == 1)
                     freshCount++;
-                } else if (grid[row][col] == 2) {
+                else if (grid[row][col] == 2)
                     rotten.add(new int[] { row, col });
-                }
             }
         }
 
@@ -49,7 +48,7 @@ class RottingOranges {
                     int newRow = row + direction[0];
                     int newCol = col + direction[1];
 
-                    if (isValid(newRow, newCol) && grid[newRow][newCol] == 1) {
+                    if (isValidCell(newRow, newCol) && grid[newRow][newCol] == 1) {
                         grid[newRow][newCol] = 2;
                         freshCount--;
 
@@ -66,7 +65,7 @@ class RottingOranges {
         return freshCount > 0 ? -1 : minutes;
     }
 
-    boolean isValid(int row, int col) {
+    boolean isValidCell(int row, int col) {
         return row >= 0 && col >= 0 && row < m && col < n;
     }
 }
