@@ -1,31 +1,35 @@
 class CombinationSum {
-    List<List<Integer>> combinationSum(int[] numbers, int target) {
-        List<List<Integer>> result = new ArrayList<>();
-        List<Integer> subset = new ArrayList<>();
+    int[] candidates;
+    List<Integer> combination;
+    List<List<Integer>> result;
 
-        helper(0, target, subset, result, numbers);
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        this.candidates = candidates;
+        result = new ArrayList<>();
+        combination = new ArrayList<>();
+
+        helper(0, 0, target);
 
         return result;
     }
 
-    void helper(int i, int sum, List<Integer> subset, List<List<Integer>> result, int[] numbers) {
-        if (sum == 0) {
-            result.add(new ArrayList<>(subset));
-            return;
-        }
+    void helper(int i, int sum, int target) {
+        if (sum == target)
+            result.add(new ArrayList<>(combination));
 
-        if (i == numbers.length)
+        if (i == candidates.length)
             return;
 
-        int number = numbers[i];
+        helper(i + 1, sum, target);
 
-        if (number <= sum) {
-            subset.add(number);
-            helper(i, sum - number, subset, result, numbers);
+        int current = candidates[i];
 
-            subset.remove(subset.size() - 1);
+        if (sum + current <= target) {
+            combination.add(current);
+            helper(i, sum + current, target);
+            combination.remove(combination.size() - 1);
         }
 
-        helper(i + 1, sum, subset, result, numbers);
+        return;
     }
 }
