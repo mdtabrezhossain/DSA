@@ -1,30 +1,37 @@
 class Permutations {
-    List<List<Integer>> permute(int[] numbers) {
-        List<List<Integer>> result = new ArrayList<>();
-        List<Integer> permutation = new ArrayList<>();
-        boolean[] included = new boolean[numbers.length];
+    int[] numbers;
+    boolean[] taken;
+    List<Integer> permutations;
+    List<List<Integer>> result;
 
-        helper(included, permutation, result, numbers);
+    List<List<Integer>> permute(int[] numbers) {
+        this.numbers = numbers;
+        taken = new boolean[numbers.length];
+        permutations = new ArrayList<>();
+        result = new ArrayList<>();
+
+        helper();
 
         return result;
     }
 
-    void helper(boolean[] included, List<Integer> permutation, List<List<Integer>> result, int[] numbers) {
-        if (permutation.size() == numbers.length) {
-            result.add(new ArrayList<>(permutation));
+    void helper() {
+        if (permutations.size() == numbers.length) {
+            result.add(new ArrayList<>(permutations));
             return;
         }
 
         for (int i = 0; i < numbers.length; i++) {
-            if (!included[i]) {
-                permutation.add(numbers[i]);
-                included[i] = true;
+            if (!taken[i]) {
+                permutations.add(numbers[i]);
+                taken[i] = true;
+                helper();
 
-                helper(included, permutation, result, numbers);
-
-                permutation.remove(permutation.size() - 1);
-                included[i] = false;
+                permutations.remove(permutations.size() - 1);
+                taken[i] = false;
             }
         }
+
+        return;
     }
 }
