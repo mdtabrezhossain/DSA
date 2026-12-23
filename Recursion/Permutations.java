@@ -1,17 +1,14 @@
 class Permutations {
     int[] numbers;
-    boolean[] taken;
-    List<Integer> permutations;
+    Set<Integer> permutations;
     List<List<Integer>> result;
 
     List<List<Integer>> permute(int[] numbers) {
         this.numbers = numbers;
-        taken = new boolean[numbers.length];
-        permutations = new ArrayList<>();
+        permutations = new LinkedHashSet<>();
         result = new ArrayList<>();
 
         helper();
-
         return result;
     }
 
@@ -21,17 +18,11 @@ class Permutations {
             return;
         }
 
-        for (int i = 0; i < numbers.length; i++) {
-            if (!taken[i]) {
-                permutations.add(numbers[i]);
-                taken[i] = true;
+        for (int number : numbers) {
+            if (permutations.add(number)) {
                 helper();
-
-                permutations.remove(permutations.size() - 1);
-                taken[i] = false;
+                permutations.remove(number);
             }
         }
-
-        return;
     }
 }
