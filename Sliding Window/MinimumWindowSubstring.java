@@ -1,36 +1,16 @@
 class MinimumWindowSubstring {
     String minWindow(String text, String target) {
-        String result = "";
         int minLength = Integer.MAX_VALUE;
-
-        HashMap<Character, Integer> map = new HashMap<>();
-
-        for (char c : target.toCharArray())
-            map.put(c, map.getOrDefault(c, 0) + 1);
+        String result = "";
 
         for (int i = 0; i < text.length(); i++) {
-            HashMap<Character, Integer> temp = new HashMap<>(map);
-
             for (int j = i; j < text.length(); j++) {
-                char c = text.charAt(j);
+                String substring = text.substring(i, j + 1);
 
-                if (temp.containsKey(c)) {
-                    int newCount = temp.get(c) - 1;
-
-                    if (newCount == 0)
-                        temp.remove(c);
-                    else
-                        temp.put(c, newCount);
-
-                    if (temp.isEmpty()) {
-                        int currentLength = j - i + 1;
-
-                        if (currentLength < minLength) {
-                            result = text.substring(i, j + 1);
-                            minLength = currentLength;
-                        }
-
-                        break;
+                if (containsAll(substring, target)) {
+                    if (substring.length() < minLength) {
+                        minLength = substring.length();
+                        result = substring;
                     }
                 }
             }
@@ -39,28 +19,47 @@ class MinimumWindowSubstring {
         return result;
     }
 
-    String minWindow2(String text, String target) {
-        int[] need = new int[128];
+    boolean containsAll(String text, String target) {
+        int[] frequencies = new int[128];
 
         for (char c : target.toCharArray())
-            need[c]++;
+            frequencies[c]++;
+
+        for (char c : text.toCharArray()) {
+            if (frequencies[c] > 0)
+                frequencies[c]--;
+        }
+
+        for (char c : target.toCharArray()) {
+            if (frequencies[c] > 0)
+                return false;
+        }
+
+        return true;
+    }
+
+    String minWindow2(String text, String target) {
+        int[] frequencies = new int[128];
+
+        for (char c : target.toCharArray())
+            frequencies[c]++;
 
         String result = "";
         int minLength = Integer.MAX_VALUE;
 
         int start = 0;
         int end = 0;
-        int count = target.length();
+        int requiredChars = target.length();
 
         while (end < text.length()) {
             char c = text.charAt(end);
 
-            if (need[c] > 0)
-                count--;
+            if (frequencies[c] > 0)
+                requiredChars--;
 
-            need[c]--;
+            frequencies[c]--;
 
-            while (count == 0) {
+            while (requiredChars == 0) {
                 int length = end - start + 1;
 
                 if (length < minLength) {
@@ -69,10 +68,10 @@ class MinimumWindowSubstring {
                 }
 
                 c = text.charAt(start);
-                need[c]++;
+                frequencies[c]++;
 
-                if (need[c] > 0)
-                    count++;
+                if (frequencies[c] > 0)
+                    requiredChars++;
 
                 start++;
             }
